@@ -8,23 +8,44 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      time: "06:00"
-      interval: "daily"
+      day: "sunday"
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      actions-major:
+        patterns: ["*"]
+        update-types: ["major"]
     assignees:
       - "hexa2k9"
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      time: "06:00"
-      interval: "daily"
+      day: "sunday"
+      interval: "weekly"
+    groups:
+      docker:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      docker-major:
+        patterns: ["*"]
+        update-types: ["major"]
     assignees:
       - "hexa2k9"
 
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      time: "06:00"
-      interval: "daily"
+      day: "sunday"
+      interval: "weekly"
+    groups:
+      python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      python-major:
+        patterns: ["*"]
+        update-types: ["major"]
     assignees:
       - "hexa2k9"
