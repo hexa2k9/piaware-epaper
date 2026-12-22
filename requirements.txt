@@ -1,11 +1,11 @@
-certifi==2026.7.22
+certifi==2026.11.20
 charset-normalizer==3.5.3
-idna==3.19
+idna==3.22
 Pillow==13.0.0
 requests==2.34.2
 sentry-sdk==3.1.0
-slack-sdk==3.48.0
-urllib3==2.8.0
+slack-sdk==3.53.0
+urllib3==2.8.1
 spidev==3.8; sys_platform == 'linux'
 RPi.GPIO==0.7.1; sys_platform == 'linux'
 waveshare-epaper==1.4.0; sys_platform == 'linux'
