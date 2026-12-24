@@ -1,4 +1,4 @@
-FROM python:3.14.1-alpine3.21 AS builder
+FROM cgr.dev/chainguard/wolfi-base:latest AS builder
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -6,35 +6,34 @@ ENV PYTHONDONTWRITEBYTECODE=1
 WORKDIR /opt/epaper
 ADD requirements.txt /opt/epaper
 
-RUN set -eux \
-    && apk update \
-    && apk add \
-        tk \
+RUN apk add --no-cache \
+        python-3.14 \
+        python-3.14-dev \
+        python-3.14-tk \
+        py3.14-pip \
+        py3.14-virtualenv \
         build-base \
-        alpine-sdk \
+        tk-dev \
         zlib-dev \
-        musl-dev \
-        jpeg-dev \
+        libjpeg-turbo-dev \
         freetype-dev \
-        libgpiod-dev \
         linux-headers \
-    && pip install virtualenv \
-    && virtualenv /opt/virtualenv \
+    && python3.14 -m virtualenv /opt/virtualenv \
     && /opt/virtualenv/bin/pip install --upgrade pip \
     && /opt/virtualenv/bin/pip install -r requirements.txt
 
-FROM python:3.14.1-alpine3.21
+FROM cgr.dev/chainguard/wolfi-base:latest
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
-RUN set -eux \
-    && apk add --no-cache \
-        tk \
-        libjpeg \
-        jpeg-dev \
-        zlib-dev \
-        freetype-dev
+RUN apk add --no-cache \
+    python-3.14 \
+    python-3.14-tk \
+    tk \
+    libjpeg-turbo \
+    zlib \
+    freetype
 
 COPY --from=builder /opt/virtualenv /opt/virtualenv
 
